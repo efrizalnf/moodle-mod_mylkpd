@@ -40,6 +40,8 @@ final class provider_test extends provider_testcase {
      */
     protected function create_group_work(): array {
         $this->resetAfterTest();
+        // Creating the activity saves its (empty) worksheet draft area, which needs a real user.
+        $this->setAdminUser();
         $generator = $this->getDataGenerator();
         $course = $generator->create_course();
         $ani = $generator->create_and_enrol($course, 'student');
@@ -145,6 +147,7 @@ final class provider_test extends provider_testcase {
     public function test_delete_individual_submission(): void {
         global $DB;
         $this->resetAfterTest();
+        $this->setAdminUser();
         $generator = $this->getDataGenerator();
         $course = $generator->create_course();
         $student = $generator->create_and_enrol($course, 'student');

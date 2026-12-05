@@ -193,6 +193,7 @@ $string['formatsuperscript'] = 'Superscript';
 $string['formatting'] = 'Text formatting';
 $string['formatunderline'] = 'Underline';
 $string['gradeaction'] = 'View and grade';
+$string['gradeitem:submissions'] = 'Submissions';
 $string['gradeoutof'] = 'Grade (out of {$a})';
 $string['gradeoutofrange'] = 'Enter a grade between 0 and {$a}.';
 $string['gradesaved'] = 'Grade saved.';

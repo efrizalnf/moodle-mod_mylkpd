@@ -232,7 +232,8 @@ class grader {
             if (!is_array($data)) {
                 continue;
             }
-            if ($data && array_keys($data) === range(0, count($data) - 1)) { // A bare list (PHP 7.4-safe).
+            // A bare list (PHP 7.4-safe).
+            if ($data && array_keys($data) === range(0, count($data) - 1)) {
                 $data = ['results' => $data];
             }
             foreach (['results', 'result', 'hasil', 'questions', 'answers'] as $key) {

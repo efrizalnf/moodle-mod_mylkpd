@@ -193,6 +193,7 @@ $string['formatsuperscript'] = 'Pangkat (superscript)';
 $string['formatting'] = 'Format teks';
 $string['formatunderline'] = 'Garis bawah';
 $string['gradeaction'] = 'Lihat dan nilai';
+$string['gradeitem:submissions'] = 'Jawaban siswa';
 $string['gradeoutof'] = 'Nilai (maksimal {$a})';
 $string['gradeoutofrange'] = 'Masukkan nilai antara 0 dan {$a}.';
 $string['gradesaved'] = 'Nilai tersimpan.';

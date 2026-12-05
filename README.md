@@ -2,7 +2,7 @@
 
 [![Moodle Plugin CI](https://github.com/efrizalnf/moodle-mod_mylkpd/actions/workflows/ci.yml/badge.svg)](https://github.com/efrizalnf/moodle-mod_mylkpd/actions/workflows/ci.yml)
 
-Versi 1.4.4 (stable) · Moodle 4.2 – 5.0 · dibuat oleh **Zalira** · [English below](#english)
+Versi 1.4.5 (stable) · Moodle 4.2 – 5.3 · dibuat oleh **Zalira** · [English below](#english)
 
 Plugin aktivitas Moodle (4.2+). Guru cukup mengunggah LKPD (PDF atau Word), siswa mengerjakan
 langsung di atas halaman LKPD, lalu guru menilai dari Moodle. Nilai otomatis masuk Gradebook.
@@ -242,7 +242,7 @@ Posisi gambar disimpan dalam persen halaman, jadi tetap pas di HP maupun laptop.
 - JavaScript ada di `amd/src`. Setelah mengubahnya, bangun ulang dari folder Moodle:
   `npx grunt amd --root=mod/mylkpd` (menjalankan ESLint dan membuat `amd/build/*.min.js`; commit keduanya).
 - Setiap push ke GitHub menjalankan moodle-plugin-ci (phplint, phpcs, phpdoc, validate, savepoints,
-  mustache, grunt, phpunit, behat) untuk Moodle 4.4, 4.5, dan 5.0.
+  mustache, grunt, phpunit, behat) untuk Moodle 4.2, 4.4, 4.5, 5.0, 5.1, 5.2, dan 5.3.
 
 ## Batasan
 Sinkronisasi memakai polling tiap 3 detik (bukan WebSocket): cocok untuk kelompok kecil (2–8 siswa).
@@ -254,7 +254,8 @@ rilis dengan nomor `release` yang sama, agar Moodle menjalankan upgrade.
 
 | Versi | `$plugin->version` | Perubahan utama |
 |---|---|---|
-| **1.4.4** | 2026112400 | **Filter siswa** di halaman Jawaban siswa (Semua, Belum mengumpulkan, Sudah mengumpulkan, Belum dinilai, Sudah dinilai) dengan jumlah per status; filter ikut ke halaman penilaian dan kembali setelah menyimpan nilai. **Privasi (#19)**: anggota kelompok (juga mantan anggota) yang disebut di jawaban kelompok kini ditemukan, diekspor tanpa identitas anggota lain, dan dianonimkan saat datanya dihapus; tes PHPUnit dan generator data. |
+| **1.4.5** | 2026120500 | **Dukungan Moodle 5.1 – 5.3** (termasuk 5.3.1): `supported` dinaikkan menjadi 4.2 – 5.3, CI ditambah Moodle 5.1, 5.2, dan 5.3 (PHP 8.3/8.4). Di Moodle 5.1+ plugin dipasang di `public/mod/mylkpd`. |
+| 1.4.4 | 2026112400 | **Filter siswa** di halaman Jawaban siswa (Semua, Belum mengumpulkan, Sudah mengumpulkan, Belum dinilai, Sudah dinilai) dengan jumlah per status; filter ikut ke halaman penilaian dan kembali setelah menyimpan nilai. **Privasi (#19)**: anggota kelompok (juga mantan anggota) yang disebut di jawaban kelompok kini ditemukan, diekspor tanpa identitas anggota lain, dan dianonimkan saat datanya dihapus; tes PHPUnit dan generator data. |
 | 1.4.3 | 2026112300 | Perbaikan: **mengumpulkan saat tidak ada internet**. Sebelumnya tombol Kumpulkan diam saja (pesan galat butuh server) dan jawaban yang belum tersimpan bisa hilang jika tab ditutup. Sekarang: pemberitahuan offline di halaman, Kumpulkan ditahan dengan pesan jelas, jawaban disimpan di perangkat dan dikirim otomatis saat koneksi kembali (juga setelah tab dibuka lagi), deteksi Wi-Fi tanpa internet. |
 | 1.4.2 | 2026112200 | Rilis **stable** pertama: maturity `MATURITY_STABLE`, versi Moodle yang didukung dinyatakan (`supported` 4.2 – 5.0), CI ditambah Moodle 4.2. Semua issue review Moodle Plugins Directory selesai kecuali #11 (dilakukan di moodle.org setelah disetujui). |
 | 1.4.1 | 2026112100 | Lolos semua pemeriksaan **moodle-plugin-ci**: gaya kode PHP (phpcs standar moodle, 391 temuan diperbaiki), PHPDoc lengkap, contoh konteks template, stylelint CSS tanpa `!important`, dan build AMD terbaru. |
@@ -280,7 +281,7 @@ halaman pengaturan plugin.
 
 ## English
 
-**MyLKPD — interactive worksheets for Moodle.** A stable activity module for Moodle 4.2 – 5.0 that turns an ordinary worksheet
+**MyLKPD — interactive worksheets for Moodle.** A stable activity module for Moodle 4.2 – 5.3 that turns an ordinary worksheet
 (PDF or Word) into an interactive one. The teacher uploads the file; students answer directly on the pages and
 the teacher grades in Moodle, with grades going to the gradebook.
 
